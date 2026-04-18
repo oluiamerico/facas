@@ -369,7 +369,7 @@ export const Checkout = ({ subtotal, navigate }) => {
                     )}
 
                     <button type="submit" className="add-to-cart-btn checkout-submit-btn" disabled={isProcessing}>
-                        {isProcessing ? 'A PROCESSAR...' : 'PAGAR COM SEGURANÇA'}
+                        {isProcessing ? 'A PROCESSAR...' : 'Finalizar Compra'}
                         {!isProcessing && <i className="fa-solid fa-lock" style={{marginLeft: '8px'}}></i>}
                     </button>
                 </form>

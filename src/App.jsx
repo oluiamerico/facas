@@ -54,17 +54,17 @@ function App() {
                     
                     <div className="sticky-bottom-bar">
                         <div className="price">
-                            <span className="currency">€</span>199,<span className="cents">99</span>
+                            <span className="currency">€</span>47,<span className="cents">90</span>
                         </div>
                         <button className="add-to-cart-btn" onClick={() => navigate('cart')}>
-                            <i className="fa-solid fa-cart-shopping"></i> ADICIONAR AO CARRINHO
+                            Finalizar Compra
                         </button>
                     </div>
                 </>
             ) : view === 'cart' ? (
                 <Cart navigate={navigate} />
             ) : (
-                <Checkout subtotal={232.98} navigate={navigate} />
+                <Checkout subtotal={47.90} navigate={navigate} />
             )}
 
             <Footer />

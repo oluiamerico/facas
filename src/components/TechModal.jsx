@@ -7,42 +7,24 @@ export const TechModal = ({ isOpen, onClose }) => {
         {
             title: 'Referências',
             items: [
-                { label: 'Referência', value: '8090405', info: true },
-                { label: 'EAN', value: '8720389032998', info: true },
-                { label: 'Marca', value: 'PHILIPS', info: true },
-                { label: 'Modelo', value: 'FRITADEIRA PHILIPS NA352/00 AIRFRYER DUA', info: true }
-            ]
-        },
-        {
-            title: 'Características Físicas',
-            items: [
-                { label: 'Cor', value: 'Cinzento-carvão / cobre', info: true },
-                { label: 'Peso', value: '7,85', info: true },
-                { label: 'Altura', value: '44,3', info: true },
-                { label: 'Largura', value: '38,2', info: true },
-                { label: 'Profundidade', value: '31,4', info: true },
-                { label: 'Unidade de Medida', value: 'cm', info: true }
+                { label: 'Referência', value: 'MRKEAN-6930751432079', info: true },
+                { label: 'EAN', value: '6930751432079', info: true },
+                { label: 'Marca', value: 'SZSMART', info: true }
             ]
         },
         {
             title: 'Características Específicas',
             items: [
-                { label: 'Tipologia', value: 'Fritadeira sem Óleo', info: true },
-                { label: 'Gênero de Fritadeira', value: 'Sem óleo' },
-                { label: 'Capacidade de Alimentos (g/kg)', value: '9' },
-                { label: 'Capacidade (L)', value: '9' },
-                { label: 'Potência (W)', value: '2750', info: true },
-                { label: 'Partes Laváveis na Máquina', value: 'Sim' },
-                { label: 'Filtro Anti-Gordura Lavável', value: 'Sim', info: true },
-                { label: 'Janela de Visualização', value: 'Sim' },
-                { label: 'Temperatura regulável', value: 'Sim' },
-                { label: 'Temporizador', value: 'Sim', info: true },
-                { label: 'Aviso Sonoro Temporizador', value: 'Sim' },
-                { label: 'Pés anti-deslizantes', value: 'Sim' },
-                { label: 'Piloto termostato', value: 'Sim' },
-                { label: 'Paredes frias', value: 'Sim' },
-                { label: 'Material da cuba', value: 'Aço inoxidável' },
-                { label: 'Filtro Anti-Odores', value: 'Sim' }
+                { label: 'Tipologia', value: 'Facas De Cozinha', info: true }
+            ]
+        },
+        {
+            title: 'Características Físicas',
+            items: [
+                { label: 'Cor', value: 'Castanho', info: true },
+                { label: 'Dimensões', value: '1x1x1cm', info: true },
+                { label: 'Material', value: '5cr15 Aço Martelado', info: true },
+                { label: 'Quantidades', value: '7', info: true }
             ]
         }
     ];

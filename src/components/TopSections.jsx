@@ -41,34 +41,22 @@ export const ProductCore = () => {
         }
     };
 
-    const images = ['/fritadeira1.webp', '/fritadeira2.webp', '/fritadeira3.webp', '/fritadeira4.webp', '/fritadeira5.webp'];
+    const images = ['/faca1.webp', '/faca2.webp'];
 
     return (
         <div className="content-padding bg-white">
             <div className="breadcrumb">
-                Ver Loja <span>PHILIPS</span>
+                Ver Loja <span>SZSMART</span>
             </div>
 
-            <h1 className="product-title">Fritadeira sem Óleo PHILIPS NA352/00 Dua Serie 3000 (9 L - Cinzento-carvão/Cobre)</h1>
-
-            <div className="rating-summary">
-                <span className="rating-value">4.7</span>
-                <div className="stars">
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star"></i>
-                    <i className="fa-solid fa-star-half-stroke"></i>
-                </div>
-                <span className="rating-count">(338 avaliações do produto)</span>
-            </div>
+            <h1 className="product-title">Conjunto De Facas De Cozinha Szsmart 5cr15 Aço Martelado Profissional Cabo De Madeira (7un)</h1>
 
             <div className="product-gallery">
                 <div className="image-wrapper">
                     <div className="carousel-track" ref={trackRef} onScroll={handleScroll}>
                         {images.map((img, i) => (
                             <div className="carousel-item" key={i}>
-                                <img src={img} alt={`Fritadeira Philips ${i + 1}`} />
+                                <img src={img} alt={`Faca Szsmart ${i + 1}`} />
                             </div>
                         ))}
                     </div>
@@ -77,13 +65,10 @@ export const ProductCore = () => {
                     <button onClick={prevSlide} className="nav-arrow-btn">
                         <i className="fa-solid fa-angle-left"></i>
                     </button>
-                    <span>{currentIndex} de 5</span>
+                    <span>{currentIndex} de {images.length}</span>
                     <button onClick={nextSlide} className="nav-arrow-btn">
                         <i className="fa-solid fa-angle-right"></i>
                     </button>
-                </div>
-                <div className="top-sales-banner">
-                    <div className="banner-text">🔥 Top Vendas do Mês!</div>
                 </div>
             </div>
         </div>
@@ -101,15 +86,15 @@ export const ExpertHighlights = () => (
                 <h3>Os nossos especialistas destacam:</h3>
                 <div className="expert-item">
                     <i className="fa-solid fa-check"></i>
-                    <span>9L de Grande Capacidade</span>
+                    <span>Conjunto Profissional de 7 Peças</span>
                 </div>
                 <div className="expert-item">
                     <i className="fa-solid fa-check"></i>
-                    <span>Sincronização para que Ambos Os Cestos Terminem ao Mesmo Tempo</span>
+                    <span>Lâminas em Aço Martelado 5cr15</span>
                 </div>
                 <div className="expert-item">
                     <i className="fa-solid fa-check"></i>
-                    <span>Peças Próprias para Máquina de Lavar Louça</span>
+                    <span>Cabos de Madeira Ergonómicos</span>
                 </div>
             </div>
         </div>

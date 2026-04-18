@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 
 export const Cart = ({ navigate }) => {
     const [quantity, setQuantity] = useState(1);
-    const productPrice = 199.99;
-    const insurancePrice = 32.99;
+    const productPrice = 47.90;
+    const insurancePrice = 0.00;
 
     const subtotal = (productPrice * quantity) + insurancePrice;
 
@@ -20,27 +20,23 @@ export const Cart = ({ navigate }) => {
                 {/* Product Item */}
                 <div className="cart-item">
                     <div className="cart-img-box">
-                        <img src="/fritadeira1.webp" alt="Philips Airfryer" />
+                        <img src="/faca1.webp" alt="Conjunto de Facas" />
                     </div>
                     <div className="cart-item-info">
                         <h2 className="cart-item-title">
-                            Fritadeira sem Óleo PHILIPS NA352/00 Dua Serie 3000 (9 L - Cinzento-carvão/Cobre)
+                            Conjunto De Facas De Cozinha Szsmart 5cr15 Aço Martelado Profissional Cabo De Madeira (7un)
                         </h2>
                         <div className="cart-item-price">
-                            <span className="currency">€</span>199,<span className="cents">99</span>
+                            <span className="currency">€</span>47,<span className="cents">90</span>
                         </div>
                         <div className="cart-item-vendor">
-                            Vendido por: <strong>WORTEN</strong>
+                            Vendido por: <strong>OÛ LOSHKAAEW</strong>
                         </div>
                         
                         <div className="cart-delivery-info">
                             <div className="cart-delivery-row">
                                 <i className="fa-solid fa-truck"></i>
-                                <span>Entrega em 1 a 2 dias úteis <strong className="green-text">Grátis</strong></span>
-                            </div>
-                            <div className="cart-delivery-row">
-                                <i className="fa-solid fa-store"></i>
-                                <span>Levanta na loja <strong className="green-text">Grátis</strong></span>
+                                <span>Entrega em 10 a 21 dias úteis <strong className="green-text">Grátis</strong></span>
                             </div>
                         </div>
 
@@ -95,7 +91,7 @@ export const Cart = ({ navigate }) => {
 
                 <div style={{marginTop: '30px'}}>
                     <button className="add-to-cart-btn" style={{width: '100%', justifyContent: 'center', padding: '16px'}} onClick={() => navigate('checkout')}>
-                        FINALIZAR COMPRA
+                        Finalizar Compra
                     </button>
                 </div>
             </section>

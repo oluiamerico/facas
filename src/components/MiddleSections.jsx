@@ -3,8 +3,12 @@ import React from 'react';
 export const PricingActions = () => (
     <div className="content-padding">
         <div className="price-section">
+            <div className="top-price-info">
+                <span className="old-price">€126,00</span>
+                <span className="discount-badge">-62%</span>
+            </div>
             <div className="price">
-                <span className="currency">€</span>199,<span className="cents">99</span>
+                <span className="currency">€</span>47,<span className="cents">90</span>
             </div>
         </div>
     </div>
@@ -19,9 +23,8 @@ export const PurchasingOptions = ({ onOpenModal, onOpenReturnModal, onOpenTechMo
             </div>
             <div className="option-item">
                 <div className="item-details">
-                    <span className="time">Em <strong>15 minutos</strong></span>
+                    <span className="time">Indisponível para este artigo</span>
                 </div>
-                <span className="tag-green">Grátis</span>
             </div>
 
             <div className="option-header mt-4">
@@ -30,15 +33,9 @@ export const PurchasingOptions = ({ onOpenModal, onOpenReturnModal, onOpenTechMo
             </div>
             <div className="option-item">
                 <div className="item-details">
-                    <span className="time">Em <strong>1 a 2 dias úteis</strong></span>
+                    <span className="time">Em <strong>10 a 21 dias úteis</strong></span>
                 </div>
                 <span className="tag-green">Grátis</span>
-            </div>
-            <div className="option-item mt-2">
-                <div className="item-details">
-                    <span className="time">Em <strong>2 horas</strong></span>
-                </div>
-                <span className="tag-price">€5,99</span>
             </div>
         </div>
 
@@ -73,12 +70,11 @@ export const PurchasingOptions = ({ onOpenModal, onOpenReturnModal, onOpenTechMo
         <div className="seller-card">
 
             <div className="seller-info">
-                Vendido por <strong className="worten-red-text">worten</strong>
+                Vendido por <strong className="worten-red-text">OÛ LOSHKAAEW</strong>
             </div>
             <div className="return-policy">
                 <div className="policy-text">
-                    <h4>Devolução grátis até 14 dias numa loja Worten</h4>
-                    <p>Adere grátis ao Worten Life e tens até 30 dias para devolver</p>
+                    <h4>Devolução grátis em 14 dias numa loja Worten</h4>
                     <button className="link bg-transparent border-none p-0 cursor-pointer" onClick={onOpenReturnModal}>Saber mais</button>
                 </div>
             </div>
@@ -130,164 +126,4 @@ const reviewsData = [
     { id: 15, name: "Jorge N.", stars: 4, date: "há 7 meses", text: "Muito boa, mas consome um pouco mais de energia do que esperava.", verified: true }
 ];
 
-export const ReviewsSection = () => {
-    const [visibleCount, setVisibleCount] = React.useState(3);
-    const trackRef = React.useRef(null);
-
-    const scroll = (direction) => {
-        if (trackRef.current) {
-            const scrollAmount = 280; // Approximately 2 items
-            trackRef.current.scrollBy({ 
-                left: direction === 'next' ? scrollAmount : -scrollAmount, 
-                behavior: 'smooth' 
-            });
-        }
-    };
-
-    return (
-        <div className="content-padding mt-2 mb-large bg-white">
-            <div className="reviews-section">
-                <h2>Avaliações</h2>
-                
-                <p className="review-resume-title">Resumo das avaliações</p>
-                <p className="review-subtitle">Seleciona uma linha abaixo para filtrar as avaliações.</p>
-
-                <div className="rating-bars">
-                    {[
-                        { stars: 5, pct: 80, count: 267 },
-                        { stars: 4, pct: 20, count: 49 },
-                        { stars: 3, pct: 5, count: 10 },
-                        { stars: 2, pct: 2, count: 4 },
-                        { stars: 1, pct: 3, count: 8 }
-                    ].map((row) => (
-                        <div className="bar-row" key={row.stars}>
-                            <span className="star-label">{row.stars} estrela{row.stars > 1 ? 's' : ''}</span>
-                            <div className="bar-container"><div className="bar-fill" style={{width: `${row.pct}%`}}></div></div>
-                            <span className="bar-count">{row.count}</span>
-                        </div>
-                    ))}
-                </div>
-
-                <p className="review-resume-title mt-4">Avaliação global</p>
-                <div className="global-rating">
-                    <div className="big-score">4.7</div>
-                    <div className="score-details">
-                        <div className="stars">
-                            <i className="fa-solid fa-star"></i>
-                            <i className="fa-solid fa-star"></i>
-                            <i className="fa-solid fa-star"></i>
-                            <i className="fa-solid fa-star"></i>
-                            <i className="fa-solid fa-star-half-stroke"></i>
-                        </div>
-                        <a href="#" className="link-dark underline">338 avaliações</a>
-                    </div>
-                </div>
-                
-                <p className="recommend-text">193 de 206 (94%) clientes recomendam este produto</p>
-
-                <div className="feature-ratings">
-                    <p>Classificação média dos clientes</p>
-                    
-                    <div className="feature-row">
-                        <span>Funcionalidades</span>
-                        <div className="feature-bars">
-                            <div className="f-bar filled"></div><div className="f-bar filled"></div><div className="f-bar filled"></div><div className="f-bar filled"></div><div className="f-bar half-filled"></div>
-                        </div>
-                        <span className="f-score">4.7</span>
-                    </div>
-                    
-                    <div className="feature-row">
-                        <span>Qualidade</span>
-                        <div className="feature-bars">
-                            <div className="f-bar filled"></div><div className="f-bar filled"></div><div className="f-bar filled"></div><div className="f-bar filled"></div><div className="f-bar half-filled"></div>
-                        </div>
-                        <span className="f-score">4.7</span>
-                    </div>
-                    
-                    <div className="feature-row">
-                        <span>Relação preço/qualidade</span>
-                        <div className="feature-bars">
-                            <div className="f-bar filled"></div><div className="f-bar filled"></div><div className="f-bar filled"></div><div className="f-bar filled"></div><div className="f-bar partial-filled"></div>
-                        </div>
-                        <span className="f-score">4.4</span>
-                    </div>
-                </div>
-
-                <h4 className="gallery-title">Imagens e vídeos de clientes</h4>
-                <div className="reviews-carousel-wrapper">
-                    <button className="nav-arrow reviews-prev" onClick={() => scroll('prev')}>
-                        <i className="fa-solid fa-angle-left"></i>
-                    </button>
-                    <div className="client-gallery reviews-carousel" ref={trackRef}>
-                        {[...Array(18)].map((_, i) => (
-                            <div className="review-carousel-item" key={i}>
-                                <img src={`/av${i + 1}.jpg`} alt={`Review client ${i + 1}`} />
-                            </div>
-                        ))}
-                        <div className="review-carousel-item">
-                            <img src="/19.jpg" alt="Review client 19" />
-                        </div>
-                        <div className="review-carousel-item">
-                            <img src="/20.jpg" alt="Review client 20" />
-                        </div>
-                    </div>
-                    <button className="nav-arrow reviews-next" onClick={() => scroll('next')}>
-                        <i className="fa-solid fa-angle-right"></i>
-                    </button>
-                </div>
-
-                <div className="filter-section">
-                    <p>Filtrar avaliações</p>
-                    <div className="search-input">
-                        <input type="text" placeholder="Pesquisar tópicos e avaliações" />
-                        <i className="fa-solid fa-search"></i>
-                    </div>
-                    
-                    <div className="filter-buttons">
-                        <button className="btn-filter"><i className="fa-solid fa-sliders"></i> Filtros</button>
-                        <button className="btn-filter sort-btn"><i className="fa-solid fa-arrow-down-up-across-line"></i> Ordenar por Idioma <i className="fa-solid fa-info-circle info-top"></i></button>
-                    </div>
-                    
-                    <p className="review-count">1 - 5 de 338 avaliações</p>
-                </div>
-
-                <div className="review-list">
-                    {reviewsData.slice(0, visibleCount).map((review) => (
-                        <React.Fragment key={review.id}>
-                            <div className="review-item">
-                                <div className="stars small mb-1">
-                                    {[...Array(5)].map((_, i) => (
-                                        <i key={i} className={`fa-solid fa-star ${i < review.stars ? '' : 'text-gray'}`}></i>
-                                    ))}
-                                </div>
-                                {review.title && <h4 className="review-title">{review.title}</h4>}
-                                <h4 className="reviewer-name red-text">{review.name}</h4>
-                                {review.verified && (
-                                    <div className="verified-purchase">
-                                        <i className="fa-solid fa-check-circle green-text"></i> <span className="light-text">COMPRA VERIFICADA</span>
-                                    </div>
-                                )}
-                                <p className="review-date">{review.date}</p>
-                                <p className="review-text">{review.text}</p>
-                                {review.recommend && (
-                                    <div className="recommendation">
-                                        <i className="fa-solid fa-check-circle"></i> Sim, Recomendo este produto.
-                                    </div>
-                                )}
-                            </div>
-                            <hr className="divider" />
-                        </React.Fragment>
-                    ))}
-                </div>
-
-                {visibleCount < reviewsData.length && (
-                    <div style={{ textAlign: 'center', marginTop: '20px' }}>
-                        <button className="btn-show-more" onClick={() => setVisibleCount(v => v + 5)}>
-                            VER MAIS AVALIAÇÕES
-                        </button>
-                    </div>
-                )}
-            </div>
-        </div>
-    );
-};
+export const ReviewsSection = () => null;

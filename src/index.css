@@ -166,7 +166,10 @@ body {
 .banner-text { font-weight: 600; font-size: 0.95rem; }
 
 /* Price section */
-.price-section { margin-bottom: 15px; }
+.price-section { margin-bottom: 5px; }
+.top-price-info { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.old-price { color: #666; text-decoration: line-through; font-size: 1.1rem; font-weight: 400; }
+.discount-badge { background-color: black; color: white; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 1rem; }
 .price { font-size: 2.5rem; font-weight: 700; color: var(--worten-red); display: flex; align-items: flex-start; line-height: 1;}
 .price .currency { font-size: 1.5rem; margin-top: 2px; }
 .price .cents { font-size: 1.25rem; margin-top: 2px; }
