@@ -386,7 +386,7 @@ export const Checkout = ({ subtotal, navigate }) => {
                             <span className="green-text">Grátis</span>
                         </div>
                         <div className="summary-row" style={{ color: '#4a5568', fontWeight: '500' }}>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><i className="fa-solid fa-shield-halved"></i> Inclui 3 Anos de Garantia</span>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><i className="fa-solid fa-shield-halved"></i> Inclui 1 Ano de Garantia</span>
                             <span></span>
                         </div>
                         <div className="summary-total mt-4">
