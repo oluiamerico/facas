@@ -60,6 +60,10 @@ export const Cart = ({ navigate }) => {
                     <span>Custos de envio estimados</span>
                     <span className="green-text">€0,00</span>
                 </div>
+                <div className="summary-row" style={{ color: '#4a5568', fontWeight: '500' }}>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><i className="fa-solid fa-shield-halved"></i> Inclui 3 Anos de Garantia</span>
+                            <span></span>
+                </div>
                 
                 <div className="summary-total">
                     <span className="total-label">Total</span>

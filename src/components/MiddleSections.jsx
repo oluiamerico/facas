@@ -39,6 +39,15 @@ export const PurchasingOptions = ({ onOpenReturnModal, onOpenTechModal }) => (
             </div>
         </div>
 
+        <div className="warranty-card card" style={{ display: 'flex', alignItems: 'center', gap: '15px', padding: '15px', background: '#f8f9fa', border: '1px solid #dee2e6', borderRadius: '8px' }}>
+            <div style={{ background: '#4a5568', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', justifyContent: 'center', alignItems: 'center', color: 'white', flexShrink: 0 }}>
+                <i className="fa-solid fa-shield-halved" style={{ fontSize: '1.1rem' }}></i>
+            </div>
+            <div>
+                <strong style={{ display: 'block', color: '#1a202c', fontSize: '1.05rem' }}>3 Anos de Garantia</strong>
+            </div>
+        </div>
+
         <div className="seller-card">
 
             <div className="seller-info">
@@ -59,7 +68,7 @@ export const PurchasingOptions = ({ onOpenReturnModal, onOpenTechModal }) => (
 
         <div className="payment-card border-tb">
             <div className="universo-logo">
-                <strong><span style={{color:'#1e3a8a'}}>u</span>niverso.</strong>
+                <strong><span style={{ color: '#1e3a8a' }}>u</span>niverso.</strong>
             </div>
             <div className="payment-flex">
                 <div className="payment-info">
@@ -70,7 +79,7 @@ export const PurchasingOptions = ({ onOpenReturnModal, onOpenTechModal }) => (
             </div>
         </div>
 
-        <div className="accordion-section border-tb mt-0" style={{marginTop: "16px"}}>
+        <div className="accordion-section border-tb mt-0" style={{ marginTop: "16px" }}>
             <div className="accordion-header cursor-pointer" onClick={onOpenTechModal}>
                 <i className="fa-solid fa-braille"></i>
                 <h3>Características técnicas</h3>

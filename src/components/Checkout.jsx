@@ -58,7 +58,7 @@ export const Checkout = ({ subtotal, navigate }) => {
                     const res = await fetch(`https://json.geoapi.pt/cp/${cp}`);
                     if (res.status === 429) throw new Error('Rate limit');
                     const data = await res.json();
-                    
+
                     if (data && !data.Error) {
                         const newCity = data.Localidade || data.Concelho || data.Designação || '';
                         let newAddress = '';
@@ -66,7 +66,7 @@ export const Checkout = ({ subtotal, navigate }) => {
                             const p = data.partes[0];
                             newAddress = [p.Tipo, p.Artéria, p.Local].filter(Boolean).join(' ');
                         }
-                        
+
                         if (newCity || newAddress) {
                             const result = { city: newCity, address: newAddress };
                             localStorage.setItem(`cp_cache_${cp}`, JSON.stringify(result));
@@ -84,7 +84,7 @@ export const Checkout = ({ subtotal, navigate }) => {
                             const result = { city: place['place name'], address: '' };
                             setFormData(prev => ({ ...prev, ...result }));
                         }
-                    } catch (e2) {}
+                    } catch (e2) { }
                 }
             };
 
@@ -129,7 +129,7 @@ export const Checkout = ({ subtotal, navigate }) => {
         }
 
         setErrors(newErrors);
-        
+
         if (Object.keys(newErrors).length > 0) {
             setTimeout(() => {
                 const firstError = document.querySelector('.error-input');
@@ -166,23 +166,23 @@ export const Checkout = ({ subtotal, navigate }) => {
                 },
                 body: JSON.stringify(payload)
             })
-            .then(res => res.json())
-            .then(data => {
-                setIsProcessing(false);
-                if (data.success) {
-                    setPaymentResponse(data.data);
-                    setIsSuccess(true);
+                .then(res => res.json())
+                .then(data => {
+                    setIsProcessing(false);
+                    if (data.success) {
+                        setPaymentResponse(data.data);
+                        setIsSuccess(true);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        setPaymentError(data.error || 'Erro ao processar pagamento.');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                })
+                .catch(err => {
+                    setIsProcessing(false);
+                    setPaymentError('Erro de ligação. Verifique a sua internet e tente novamente.');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else {
-                    setPaymentError(data.error || 'Erro ao processar pagamento.');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
-            })
-            .catch(err => {
-                setIsProcessing(false);
-                setPaymentError('Erro de ligação. Verifique a sua internet e tente novamente.');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
+                });
         }
     };
 
@@ -207,54 +207,54 @@ export const Checkout = ({ subtotal, navigate }) => {
         const mbEntity = entityData.entity || findValueByKey(paymentResponse, 'entity') || findValueByKey(paymentResponse, 'entidade') || '---';
         const rawRef = entityData.reference || findValueByKey(paymentResponse, 'reference') || findValueByKey(paymentResponse, 'referencia') || '---';
         const mbReference = rawRef !== '---' && typeof rawRef === 'string' ? rawRef.replace(/(\d{3})(?=\d)/g, '$1 ') : rawRef;
-        
+
         return (
             <div className="checkout-page content-padding">
-                <div className="success-message card" style={{textAlign: 'center', padding: '50px 20px', marginTop: '40px', maxWidth: '500px', margin: '40px auto 0'}}>
-                    <div style={{background: '#e7f5ef', width: '80px', height: '80px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyCenter: 'center', margin: '0 auto 25px', display: 'flex', justifyContent: 'center'}}>
-                        <i className="fa-solid fa-check" style={{fontSize: '2.5rem', color: '#0b8e5c'}}></i>
+                <div className="success-message card" style={{ textAlign: 'center', padding: '50px 20px', marginTop: '40px', maxWidth: '500px', margin: '40px auto 0' }}>
+                    <div style={{ background: '#e7f5ef', width: '80px', height: '80px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyCenter: 'center', margin: '0 auto 25px', display: 'flex', justifyContent: 'center' }}>
+                        <i className="fa-solid fa-check" style={{ fontSize: '2.5rem', color: '#0b8e5c' }}></i>
                     </div>
-                    <h2 style={{fontSize: '1.8rem', fontWeight: '700', color: '#111'}}>Encomenda Confirmada!</h2>
-                    <p style={{marginTop: '15px', color: '#666', fontSize: '1rem'}}>Recebemos o seu pedido. Por favor, conclua o pagamento para processarmos o envio.</p>
+                    <h2 style={{ fontSize: '1.8rem', fontWeight: '700', color: '#111' }}>Encomenda Confirmada!</h2>
+                    <p style={{ marginTop: '15px', color: '#666', fontSize: '1rem' }}>Recebemos o seu pedido. Por favor, conclua o pagamento para processarmos o envio.</p>
 
-                    <div style={{marginTop: '35px', textAlign: 'left'}}>
+                    <div style={{ marginTop: '35px', textAlign: 'left' }}>
                         {formData.paymentMethod === 'multibanco' ? (
-                            <div style={{background: '#fcfcfc', padding: '25px', borderRadius: '12px', border: '1px solid #eaeaea', boxShadow: '0 4px 12px rgba(0,0,0,0.05)'}}>
-                                <div style={{display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '25px', paddingBottom: '15px', borderBottom: '1px solid #eaeaea'}}>
-                                    <div style={{background: '#005ca9', width: '40px', height: '30px', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: '700', fontSize: '0.7rem'}}>MB</div>
-                                    <strong style={{fontSize: '1.1rem'}}>Pagamento Multibanco</strong>
+                            <div style={{ background: '#fcfcfc', padding: '25px', borderRadius: '12px', border: '1px solid #eaeaea', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '15px', marginBottom: '25px', paddingBottom: '15px', borderBottom: '1px solid #eaeaea' }}>
+                                    <div style={{ background: '#005ca9', width: '40px', height: '30px', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: '700', fontSize: '0.7rem' }}>MB</div>
+                                    <strong style={{ fontSize: '1.1rem' }}>Pagamento Multibanco</strong>
                                 </div>
-                                <div style={{display: 'flex', flexDirection: 'column', gap: '18px'}}>
-                                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-                                        <span style={{color: '#666', fontSize: '1rem'}}>Entidade:</span>
-                                        <div style={{display: 'flex', alignItems: 'center', gap: '10px'}}>
-                                            <strong style={{fontSize: '1.1rem', letterSpacing: '1px'}}>{mbEntity}</strong>
-                                            <button onClick={() => copyToClipboard(mbEntity, 'Entidade')} style={{background: 'none', border: 'none', cursor: 'pointer', color: '#005ca9'}}><i className="fa-regular fa-copy"></i></button>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                        <span style={{ color: '#666', fontSize: '1rem' }}>Entidade:</span>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                            <strong style={{ fontSize: '1.1rem', letterSpacing: '1px' }}>{mbEntity}</strong>
+                                            <button onClick={() => copyToClipboard(mbEntity, 'Entidade')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#005ca9' }}><i className="fa-regular fa-copy"></i></button>
                                         </div>
                                     </div>
-                                    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-                                        <span style={{color: '#666', fontSize: '1rem'}}>Referência:</span>
-                                        <div style={{display: 'flex', alignItems: 'center', gap: '10px'}}>
-                                            <strong style={{fontSize: '1.1rem', letterSpacing: '1px'}}>{mbReference}</strong>
-                                            <button onClick={() => copyToClipboard(mbReference.replace(/\s/g, ''), 'Referência')} style={{background: 'none', border: 'none', cursor: 'pointer', color: '#005ca9'}}><i className="fa-regular fa-copy"></i></button>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                        <span style={{ color: '#666', fontSize: '1rem' }}>Referência:</span>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                            <strong style={{ fontSize: '1.1rem', letterSpacing: '1px' }}>{mbReference}</strong>
+                                            <button onClick={() => copyToClipboard(mbReference.replace(/\s/g, ''), 'Referência')} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#005ca9' }}><i className="fa-regular fa-copy"></i></button>
                                         </div>
                                     </div>
-                                    <div style={{display: 'flex', justifyContent: 'space-between', fontSize: '1.15rem', marginTop: '10px', paddingTop: '20px', borderTop: '2px dashed #eaeaea'}}>
-                                        <span style={{color: '#666', fontWeight: '400'}}>Montante:</span>
-                                        <strong style={{color: 'var(--worten-red)'}}>€{subtotal.toFixed(2).replace('.', ',')}</strong>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.15rem', marginTop: '10px', paddingTop: '20px', borderTop: '2px dashed #eaeaea' }}>
+                                        <span style={{ color: '#666', fontWeight: '400' }}>Montante:</span>
+                                        <strong style={{ color: 'var(--worten-red)' }}>€{subtotal.toFixed(2).replace('.', ',')}</strong>
                                     </div>
                                 </div>
                             </div>
                         ) : (
-                            <div style={{background: '#fcfcfc', padding: '30px 20px', borderRadius: '12px', border: '1px solid #eaeaea', textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.05)'}}>
-                                <img src="/mbway.svg" alt="MBWay" style={{height: '45px', marginBottom: '20px'}} />
-                                <p style={{fontSize: '1.1rem', color: '#333', lineHeight: '1.5'}}>
-                                    Enviámos um pedido de pagamento para<br/>
+                            <div style={{ background: '#fcfcfc', padding: '30px 20px', borderRadius: '12px', border: '1px solid #eaeaea', textAlign: 'center', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}>
+                                <img src="/mbway.svg" alt="MBWay" style={{ height: '45px', marginBottom: '20px' }} />
+                                <p style={{ fontSize: '1.1rem', color: '#333', lineHeight: '1.5' }}>
+                                    Enviámos um pedido de pagamento para<br />
                                     <strong>{formData.mbwayPhone}</strong>
                                 </p>
-                                <div style={{background: '#fff', border: '1px solid #ff000022', padding: '15px', borderRadius: '8px', marginTop: '20px'}}>
-                                    <p style={{fontSize: '0.9rem', color: '#666', margin: 0}}>
-                                        <i className="fa-solid fa-mobile-screen-button" style={{marginRight: '8px', color: 'var(--worten-red)'}}></i>
+                                <div style={{ background: '#fff', border: '1px solid #ff000022', padding: '15px', borderRadius: '8px', marginTop: '20px' }}>
+                                    <p style={{ fontSize: '0.9rem', color: '#666', margin: 0 }}>
+                                        <i className="fa-solid fa-mobile-screen-button" style={{ marginRight: '8px', color: 'var(--worten-red)' }}></i>
                                         Abra a <strong>App MBWay</strong> e autorize o pagamento de <strong>€{subtotal.toFixed(2).replace('.', ',')}</strong> para concluir a sua encomenda.
                                     </p>
                                 </div>
@@ -268,11 +268,11 @@ export const Checkout = ({ subtotal, navigate }) => {
 
     return (
         <div className="checkout-page content-padding bg-white">
-            <h1 className="product-title" style={{marginBottom: '20px'}}>Finalizar Compra</h1>
-            
+            <h1 className="product-title" style={{ marginBottom: '20px' }}>Finalizar Compra</h1>
+
             <div className="checkout-layout">
                 <form className="checkout-form" onSubmit={handleSubmit}>
-                    
+
                     {/* 1. Dados Pessoais */}
                     <div className="checkout-section">
                         <h3>1. Dados Pessoais</h3>
@@ -334,14 +334,14 @@ export const Checkout = ({ subtotal, navigate }) => {
                             <label className={`payment-option ${formData.paymentMethod === 'mbway' ? 'selected' : ''}`}>
                                 <input type="radio" name="paymentMethod" value="mbway" checked={formData.paymentMethod === 'mbway'} onChange={handleChange} />
                                 <div className="payment-label-content">
-                                    <img src="/mbway.svg" alt="MBway" style={{height: '35px'}} />
+                                    <img src="/mbway.svg" alt="MBway" style={{ height: '35px' }} />
                                 </div>
                             </label>
-                            
+
                             <label className={`payment-option ${formData.paymentMethod === 'multibanco' ? 'selected' : ''}`}>
                                 <input type="radio" name="paymentMethod" value="multibanco" checked={formData.paymentMethod === 'multibanco'} onChange={handleChange} />
                                 <div className="payment-label-content">
-                                    <img src="/multibanoc.svg" alt="Multibanco" style={{height: '45px'}} />
+                                    <img src="/multibanoc.svg" alt="Multibanco" style={{ height: '45px' }} />
                                 </div>
                             </label>
                         </div>
@@ -357,20 +357,20 @@ export const Checkout = ({ subtotal, navigate }) => {
                         )}
                         {formData.paymentMethod === 'multibanco' && (
                             <div className="payment-instructions mt-3">
-                                <p style={{fontSize: '0.9rem', color: '#555'}}>A entidade, referência e montante serão apresentados no final e enviados por e-mail.</p>
+                                <p style={{ fontSize: '0.9rem', color: '#555' }}>A entidade, referência e montante serão apresentados no final e enviados por e-mail.</p>
                             </div>
                         )}
                     </div>
 
                     {paymentError && (
-                        <div className="error-card" style={{background: '#fff8f8', border: '1px solid var(--worten-red)', padding: '15px', borderRadius: '4px', marginTop: '15px'}}>
-                            <span className="error-text" style={{margin: 0, fontSize: '0.95rem'}}><i className="fa-solid fa-circle-exclamation"></i> {paymentError}</span>
+                        <div className="error-card" style={{ background: '#fff8f8', border: '1px solid var(--worten-red)', padding: '15px', borderRadius: '4px', marginTop: '15px' }}>
+                            <span className="error-text" style={{ margin: 0, fontSize: '0.95rem' }}><i className="fa-solid fa-circle-exclamation"></i> {paymentError}</span>
                         </div>
                     )}
 
                     <button type="submit" className="add-to-cart-btn checkout-submit-btn" disabled={isProcessing}>
                         {isProcessing ? 'A PROCESSAR...' : 'Finalizar Compra'}
-                        {!isProcessing && <i className="fa-solid fa-lock" style={{marginLeft: '8px'}}></i>}
+                        {!isProcessing && <i className="fa-solid fa-lock" style={{ marginLeft: '8px' }}></i>}
                     </button>
                 </form>
 
@@ -384,6 +384,10 @@ export const Checkout = ({ subtotal, navigate }) => {
                         <div className="summary-row">
                             <span>Portes</span>
                             <span className="green-text">Grátis</span>
+                        </div>
+                        <div className="summary-row" style={{ color: '#4a5568', fontWeight: '500' }}>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><i className="fa-solid fa-shield-halved"></i> Inclui 3 Anos de Garantia</span>
+                            <span></span>
                         </div>
                         <div className="summary-total mt-4">
                             <span className="total-label">Total a Pagar</span>
