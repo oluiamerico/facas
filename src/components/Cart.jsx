@@ -3,9 +3,8 @@ import React, { useState } from 'react';
 export const Cart = ({ navigate }) => {
     const [quantity, setQuantity] = useState(1);
     const productPrice = 47.90;
-    const insurancePrice = 0.00;
 
-    const subtotal = (productPrice * quantity) + insurancePrice;
+    const subtotal = (productPrice * quantity);
 
     const handleIncrease = () => setQuantity(q => q + 1);
     const handleDecrease = () => setQuantity(q => Math.max(1, q - 1));
@@ -50,20 +49,6 @@ export const Cart = ({ navigate }) => {
                     </div>
                 </div>
 
-                {/* Service Item (Worten Resolve) */}
-                <div className="worten-resolve-section">
-                    <div className="resolve-logo">
-                        <strong style={{color: '#2856e1', fontSize: '1.2rem'}}>worten</strong>
-                        <span style={{color: '#2856e1', fontSize: '1.2rem'}}>resolve</span>
-                    </div>
-                    <div className="resolve-row">
-                        <div className="resolve-info">
-                            Seguro Garantia: +3 anos de proteção contra avarias após a garantia de fabricante
-                            <div className="resolve-price">€32,99</div>
-                        </div>
-                        <a href="#" className="alter-link">Alterar</a>
-                    </div>
-                </div>
             </section>
 
             <section className="order-summary">
